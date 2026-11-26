@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Ocarina de Hyrule — Zelda: Ocarina of Time</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>🎵 Zelda: Ocarina of Time</h1>
+        <p class="subtitle">Aprende las melodías de la Ocarina de Hyrule</p>
+    </header>
+
+    <nav>
+        <button class="tab active" data-tab="ocarina">🎵 Ocarina</button>
+        <button class="tab" data-tab="regiones">🗺️ Regiones</button>
+        <button class="tab" data-tab="mazmorras">🏰 Mazmorras</button>
+        <button class="tab" data-tab="objetos">🎒 Objetos</button>
+    </nav>
+
+    <main>
+        <!-- ==================== OCARINA ==================== -->
+        <section id="ocarina" class="panel active ocarina-panel">
+            <div class="game-intro">
+                <p class="game-eyebrow">🌿 Un eco del Bosque Kokiri</p>
+                <h2>La Ocarina de Hyrule</h2>
+                <p>Escucha, descubre y toca las melodías que despiertan la magia del reino.</p>
+            </div>
+
+            <div class="game-layout">
+                <section class="game-card melody-card" aria-labelledby="melody-title">
+                    <div class="card-heading">
+                        <div>
+                            <p class="card-eyebrow">Tu repertorio</p>
+                            <h3 id="melody-title">Elige una melodía</h3>
+                        </div>
+                        <span class="music-mark" aria-hidden="true">♪</span>
+                    </div>
+                    <div id="song-list" class="song-list" aria-label="Melodías disponibles">
+                        <p class="loading">Cargando melodías...</p>
+                    </div>
+                    <p id="song-error" class="game-error" role="alert"></p>
+                </section>
+
+                <section class="game-card play-card" aria-labelledby="play-title">
+                    <div class="card-heading">
+                        <div>
+                            <p class="card-eyebrow">Entrenamiento musical</p>
+                            <h3 id="play-title">Toca la secuencia</h3>
+                        </div>
+                        <div class="mode-switch" role="group" aria-label="Modo de juego">
+                            <button type="button" class="mode-button active" data-mode="practice" aria-pressed="true">Práctica</button>
+                            <button type="button" class="mode-button" data-mode="challenge" aria-pressed="false">Reto</button>
+                        </div>
+                    </div>
+
+                    <div class="selected-song">
+                        <span class="selected-song-icon" aria-hidden="true">♫</span>
+                        <div>
+                            <p class="card-eyebrow">Melodía elegida</p>
+                            <h4 id="selected-song-name">Cargando...</h4>
+                        </div>
+                    </div>
+
+                    <div id="sequence-display" class="sequence-display" aria-label="Secuencia de notas" aria-live="polite"></div>
+                    <p id="last-played-note" class="last-played-note" role="status" aria-live="polite">Última nota: —</p>
+                    <p id="game-message" class="game-message" role="status" aria-live="polite">Elige una melodía para comenzar.</p>
+                    <p id="game-progress" class="game-progress">0 / 0 notas</p>
+
+                    <div class="ocarina" role="group" aria-label="Botones de la ocarina">
+                        <button type="button" class="note-button note-up" data-note="arriba" aria-label="Nota Arriba, tecla flecha arriba">
+                            <span class="note-symbol" aria-hidden="true">↑</span><span>Arriba</span><small class="note-pitch">D5</small><kbd>↑</kbd>
+                        </button>
+                        <button type="button" class="note-button note-left" data-note="izquierda" aria-label="Nota Izquierda, tecla flecha izquierda">
+                            <span class="note-symbol" aria-hidden="true">←</span><span>Izquierda</span><small class="note-pitch">B4</small><kbd>←</kbd>
+                        </button>
+                        <button type="button" class="note-button note-a" data-note="a" aria-label="Nota A, tecla A">
+                            <span class="note-symbol note-a-symbol" aria-hidden="true">A</span><span>Nota A</span><small class="note-pitch">D4</small><kbd>A</kbd>
+                        </button>
+                        <button type="button" class="note-button note-right" data-note="derecha" aria-label="Nota Derecha, tecla flecha derecha">
+                            <span class="note-symbol" aria-hidden="true">→</span><span>Derecha</span><small class="note-pitch">A4</small><kbd>→</kbd>
+                        </button>
+                        <button type="button" class="note-button note-down" data-note="abajo" aria-label="Nota Abajo, tecla flecha abajo">
+                            <span class="note-symbol" aria-hidden="true">↓</span><span>Abajo</span><small class="note-pitch">F4</small><kbd>↓</kbd>
+                        </button>
+                    </div>
+
+                    <div class="game-actions">
+                        <button type="button" id="play-melody" class="btn btn-secondary">▶ Escuchar melodía</button>
+                        <button type="button" id="start-challenge" class="btn btn-primary" hidden>▶ Iniciar reto</button>
+                    </div>
+                    <p class="keyboard-hint">Mantén pulsado un botón o una tecla para sostener la nota; suéltalo para apagarla. También puedes usar las flechas y la tecla <kbd>A</kbd>.</p>
+                </section>
+
+                <aside class="game-card leaderboard-card" aria-labelledby="leaderboard-title">
+                    <div class="card-heading">
+                        <div>
+                            <p class="card-eyebrow">Héroes de Hyrule</p>
+                            <h3 id="leaderboard-title">Mejores puntuaciones</h3>
+                        </div>
+                        <span class="leaderboard-icon" aria-hidden="true">🏆</span>
+                    </div>
+                    <label class="player-label" for="player-name">Tu nombre para el marcador</label>
+                    <input id="player-name" class="player-input" type="text" maxlength="30" value="Hyliano" autocomplete="nickname" placeholder="Tu nombre">
+                    <ol id="leaderboard-list" class="leaderboard-list">
+                        <li class="loading">Cargando puntuaciones...</li>
+                    </ol>
+                    <p id="leaderboard-error" class="game-error" role="alert"></p>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ==================== REGIONES ==================== -->
+        <section id="regiones" class="panel">
+            <h2>Regiones de Hyrule</h2>
+
+            <div class="form-card">
+                <h3 id="region-form-title">Nueva Región</h3>
+                <form id="region-form">
+                    <input type="hidden" id="region-id">
+                    <div class="form-group">
+                        <label for="region-nombre">Nombre</label>
+                        <input type="text" id="region-nombre" placeholder="Ej: Bosque de Kolos" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="region-descripcion">Descripción</label>
+                        <textarea id="region-descripcion" rows="2" placeholder="Ej: Densa selva al suroeste..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                        <button type="button" class="btn btn-secondary" onclick="cancelRegion()">Cancelar</button>
+                    </div>
+                    <div id="region-error" class="error-msg"></div>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <table id="regiones-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Mazmorras</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div id="regiones-loading" class="loading">Cargando regiones...</div>
+            </div>
+        </section>
+
+        <!-- ==================== MAZMORRAS ==================== -->
+        <section id="mazmorras" class="panel">
+            <h2>Mazmorras</h2>
+
+            <div class="form-card">
+                <h3 id="mazmorra-form-title">Nueva Mazmorra</h3>
+                <form id="mazmorra-form">
+                    <input type="hidden" id="mazmorra-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mazmorra-nombre">Nombre</label>
+                            <input type="text" id="mazmorra-nombre" placeholder="Ej: Deku Tree" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mazmorra-jefe">Jefe</label>
+                            <input type="text" id="mazmorra-jefe" placeholder="Ej: Queen Gohma" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mazmorra-objeto">Objeto obtenido</label>
+                            <input type="text" id="mazmorra-objeto" placeholder="Ej: Deku Seed" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mazmorra-regionId">Región</label>
+                            <select id="mazmorra-regionId" required>
+                                <option value="">— Seleccionar región —</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                        <button type="button" class="btn btn-secondary" onclick="cancelMazmorra()">Cancelar</button>
+                    </div>
+                    <div id="mazmorra-error" class="error-msg"></div>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <table id="mazmorras-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Jefe</th>
+                            <th>Objeto</th>
+                            <th>Región</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div id="mazmorras-loading" class="loading">Cargando mazmorras...</div>
+            </div>
+        </section>
+
+        <!-- ==================== OBJETOS ==================== -->
+        <section id="objetos" class="panel">
+            <h2>Objetos e Ítems</h2>
+
+            <div class="form-card">
+                <h3 id="objeto-form-title">Nuevo Objeto</h3>
+                <form id="objeto-form">
+                    <input type="hidden" id="objeto-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="objeto-nombre">Nombre</label>
+                            <input type="text" id="objeto-nombre" placeholder="Ej: Heart Container" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="objeto-tipo">Tipo</label>
+                            <select id="objeto-tipo" required>
+                                <option value="">— Seleccionar tipo —</option>
+                                <option value="item">🗡️ Item</option>
+                                <option value="corazon">❤️ Corazón</option>
+                                <option value="llave">🔑 Llave</option>
+                                <option value="medicina">🧪 Medicina</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="objeto-descripcion">Descripción</label>
+                        <textarea id="objeto-descripcion" rows="2" placeholder="Ej: Aumenta permanentemente la vida de Link."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                        <button type="button" class="btn btn-secondary" onclick="cancelObjeto()">Cancelar</button>
+                    </div>
+                    <div id="objeto-error" class="error-msg"></div>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <table id="objetos-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div id="objetos-loading" class="loading">Cargando objetos...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Hecho con ❤️ para los aventureros de Hyrule</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/ocarina.js"></script>
+    <script src="js/regiones.js"></script>
+    <script src="js/mazmorras.js"></script>
+    <script src="js/objetos.js"></script>
+</body>
+</html>
